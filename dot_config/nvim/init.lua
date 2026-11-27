@@ -284,7 +284,17 @@ do
   -- [[ mini.nvim ]]
   vim.pack.add { gh 'nvim-mini/mini.nvim' }
 
-  require('mini.surround').setup()
+  require('mini.surround').setup {
+    custom_surroundings = {
+      c = {
+        input = require('mini.surround').gen_spec.input.treesitter {
+          outer = '@comment.outer',
+          inner = '@comment.inner',
+        },
+        output = { left = '/+', right = '+/' },
+      },
+    },
+  }
   require('mini.trailspace').setup()
 
   require('mini.ai').setup {
@@ -295,6 +305,12 @@ do
       inside_next = 'ii',
     },
     n_lines = 500,
+    custom_textobjects = {
+      c = require('mini.ai').gen_spec.treesitter {
+        a = '@comment.outer',
+        i = '@comment.inner',
+      },
+    },
   }
 
   local statusline = require 'mini.statusline'
