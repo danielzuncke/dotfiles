@@ -7,3 +7,4 @@ tab_width = 4
 
 include 'preset:styles/aligned_assignments'
 include 'preset:styles/aligned_operators'
+include 'preset:styles/aligned_comments'
