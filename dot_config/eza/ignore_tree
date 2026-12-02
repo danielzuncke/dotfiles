@@ -1,0 +1,10 @@
+# subdirs to ignore in the eza --tree command
+
+# skip AI notes directories
+_claude
+_copilot
+_chatgpt
+
+# Other directories
+node_modules
+__pycache__

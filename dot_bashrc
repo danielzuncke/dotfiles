@@ -268,18 +268,45 @@ PS1="\n${PS1::-3}\n"'\[$(ps1_prompt)\]'"\$\[\033[0m\] "
 export GPG_TTY="$(tty)"
 
 alias ls='ls -FG' # G=color, F=trailing type indicator (dir=/ exe=*, ...)
+
 if command -v eza >/dev/null; then
-	# Reminder to myself: --icons flag exists
-	alias l='eza'
-	alias tree='eza --tree'
+	alias l='eza --icons'
+	alias l1='l -1'
+	alias la='l --all'
+	alias ll='l --long'
+	alias lal='l --all --long'
+	alias lla='l --long --all'
+
+	# Remove any previous tree alias
+	unalias tree 2>/dev/null
+
+	tree() {
+		local ignore_file="${XDG_CONFIG_HOME:-$HOME/.config}/eza/ignore_tree"
+		local patterns
+		local -a args=()
+
+		if [[ -r "$ignore_file" ]]; then
+			patterns="$(
+				sed -e '/^[[:space:]]*#/d' \
+				    -e '/^[[:space:]]*$/d' \
+				    "$ignore_file" |
+				awk '!seen[$0]++' |
+				paste -sd '|' -
+			)"
+
+			[[ -n "$patterns" ]] && args+=(--ignore-glob "$patterns")
+		fi
+
+		command eza --icons --tree "${args[@]}" "$@"
+	}
 else
 	alias l='ls'
+	alias l1='l -1'
+	alias la='l -a'
+	alias ll='l -l'
+	alias lal='l -al'
+	alias lla='l -la'
 fi
-alias ll='l -l'
-alias la='l -a'
-alias lal='l -la'
-alias lla='l -la'
-alias l1='l -1'
 
 alias less='less -R'
 alias df='df -h' # human readable
@@ -388,6 +415,23 @@ if command -v 'batgrep' >/dev/null; then
 	alias brep='batgrep'
 fi
 if command -v zoxide >/dev/null; then
+	# custom zoxide ignore file; loaded into env var which zoxide respects
+	_zoxide_ignore="${XDG_CONFIG_HOME:-$HOME/.config}/zoxide/ignore"
+	if [ -r "$_zoxide_ignore" ]; then
+	    _ZO_EXCLUDE_DIRS="$(
+		{
+		    printf '%s\n' "${_ZO_EXCLUDE_DIRS-$HOME}" | tr ':' '\n'
+		    cat "$_zoxide_ignore"
+		} |
+		sed -e '/^[[:space:]]*#/d' \
+		    -e '/^[[:space:]]*$/d' |
+		awk '!seen[$0]++' |
+		paste -sd ':' -
+	    )"
+	    export _ZO_EXCLUDE_DIRS
+	fi
+	unset _zoxide_ignore
+
 	eval "$(zoxide init bash)"
 fi
 

@@ -1,0 +1,4 @@
+# skip AI notes dirs
+_claude/
+_copilot/
+_chatgpt/

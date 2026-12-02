@@ -1,0 +1,7 @@
+# skip AI notes dirs
+*/_claude
+*/_claude/*
+*/_copilot
+*/_copilot/*
+*/_chatgpt
+*/_chatgpt/*
