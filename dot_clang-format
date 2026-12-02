@@ -8,3 +8,4 @@ IndentWidth: 4
 TabWidth: 4
 
 IndentCaseLabels: true
+AllowShortFunctionsOnASingleLine: None
