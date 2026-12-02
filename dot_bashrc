@@ -186,6 +186,34 @@ if [ -d "${HOME}/dlang" ]; then
 	eval "$nullglob_prev"
 	unset latest_d
 	unset tmp
+
+	# Can (install and) activate a dlang env with dact[ivate] <name>
+	if [ -f "${HOME}/dlang/install.sh" ]; then
+		dactivate() {
+			local installer="${HOME}/dlang/install.sh"
+			local output activation status
+
+			if [ "$#" -eq 0 ]; then
+				echo "Activate D environment (1st arg); installs it if needed." >&2
+				return 0
+			fi
+
+			output="$("$installer" install "$1")"
+			status=$?
+			if [ "$status" -ne 0 ]; then
+				[ -z "$output" ] || printf '%s\n' "$output"
+				return "$status"
+			fi
+
+			activation="$("$installer" install -a "$1")" || return $?
+			if [ ! -f "$activation" ]; then
+				printf 'Activation script not found: %s\n' "$activation" >&2
+				return 1
+			fi
+			source "$activation"
+		}
+		alias dact=dactivate
+	fi
 fi
 
 # Go
