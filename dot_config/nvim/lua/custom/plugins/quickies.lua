@@ -25,3 +25,19 @@ vim.keymap.set('n', '-', function()
     vim.cmd 'Oil'
   end
 end, { desc = 'Open parent directory' })
+
+-- Outline; also rebind ]p and [p for paragraph navigation since }{ now go by
+-- outline element (a lot more usable in programming context anyways).
+vim.pack.add { gh 'stevearc/aerial.nvim' }
+require('aerial').setup {
+  on_attach = function(bufnr)
+    vim.keymap.set('n', '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
+    vim.keymap.set('n', '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
+  end,
+  layout = {
+    max_width = { 40, 0.3 },
+  },
+}
+vim.keymap.set('n', '<leader>a', '<cmd>AerialToggle!<CR>')
+vim.keymap.set('n', '[p', '{')
+vim.keymap.set('n', ']p', '}')
