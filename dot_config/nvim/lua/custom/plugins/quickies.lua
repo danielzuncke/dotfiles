@@ -31,8 +31,8 @@ end, { desc = 'Open parent directory' })
 vim.pack.add { gh 'stevearc/aerial.nvim' }
 require('aerial').setup {
   on_attach = function(bufnr)
-    vim.keymap.set('n', '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
-    vim.keymap.set('n', '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
+    vim.keymap.set({ 'n', 'x' }, '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
+    vim.keymap.set({ 'n', 'x' }, '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
   end,
   layout = {
     max_width = { 40, 0.3 },
