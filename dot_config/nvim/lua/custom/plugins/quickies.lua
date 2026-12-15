@@ -41,3 +41,11 @@ require('aerial').setup {
 vim.keymap.set('n', '<leader>a', '<cmd>AerialToggle!<CR>')
 vim.keymap.set('n', '[p', '{')
 vim.keymap.set('n', ']p', '}')
+
+-- Add preview windows for definitions, type definitions, implementation, ...
+vim.pack.add { gh 'rmagatti/goto-preview' }
+require('goto-preview').setup {
+  default_mappings = true,
+  -- width = 120,
+  -- height=20,
+}

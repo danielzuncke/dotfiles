@@ -59,7 +59,7 @@ do
     }
   end)
 
-  vim.o.cursorline = true
+  -- vim.o.cursorline = true
   vim.o.colorcolumn = '80'
 
   vim.o.ignorecase = true
